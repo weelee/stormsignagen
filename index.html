@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Make your own - estorm email signature!</title>
+<meta name="MobileOptimized" content="width">
+<meta name="HandheldFriendly" content="true">
+<meta name="viewport" content="width=320, initial-scale=1, maximum-scale=1, user-scalable=0"-->
+<meta http-equiv="cleartype" content="on">
+<script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script>
+var sig_standard = '<table border="0" cellpadding="0" cellspacing="0"><tr><td style="padding-bottom: 2px;"><div style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;"><strong style="font-size: 12px;">{{ storm_name }}, {{ storm_title }}</strong><br /><span>{{ storm_email }}</span><br />{{ storm_phone }} {{ storm_xten }} {{ storm_mobi }}</div></td></tr><tr><td style="padding-bottom: 5px;"><div><a href="http://www.estorm.com" target="_blank"><img src="http://www.estorm.com/email-signature/logo_small.jpg" style="display: block;" border="0" height="29" width="120" /></a></div></td></tr><tr><td style="padding-bottom: 5px;"><div style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;">{{ storm_address }}<a href="http://www.estorm.com" target="_blank">estorm.com</a></span></div></td></tr><tr><td><div><a href="https://www.facebook.com/estormInternational" target="_blank"><img src="http://www.estorm.com/email-signature/icon_fb_small.jpg" alt="Facebook" border="0" /></a><a href="https://twitter.com/estormintl" target="_blank"><img src="http://www.estorm.com/email-signature/icon_t_small.jpg" alt="Twitter" border="0" /></a><a href="http://www.flickr.com/photos/e-storm/" target="_blank"><img src="http://www.estorm.com/email-signature/icon_fl_small.jpg" alt="Flickr" border="0" /></a><a href="http://www.linkedin.com/company/e-storm-international" target="_blank"><img src="http://www.estorm.com/email-signature/icon_in_small.jpg" alt="LinkedIn" border="0" /></a></div></td></tr></table>';
+var sig_compact = '<table border="0" cellpadding="0" cellspacing="0"><tr><td style="padding-bottom: 2px;"><div style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;"><span style="font-size: small;"><strong style="font-size: 12px;">{{ storm_name }}, {{ storm_title }}</strong></span><br />{{ storm_phone }} {{ storm_xten }} {{ storm_mobi }}</div></td></tr><tr><td><div><a href="http://www.estorm.com" target="_blank"><img src="http://www.estorm.com/email-signature/logo_mini.jpg" style="display: block;" border="0" /></a></div></td></tr></table>';
+
+var add_sf = '<span>530 Bush Street, Suite 600</span><br /><span>San Francisco, CA 94108, United States</span><br /><span>';
+var add_kl = '<span></span>D5-U5-3, Solaris Dutamas<br />No. 1, Jalan Dutamas 1<br />50480 Kuala Lumpur, Malaysia<br />';
+
+var phone_sf = '+1-415-352-1200';
+var phone_kl = '+603-6419-0399 / 0398';
+
+var str_name = 'Name';
+var str_title = 'Title';
+var str_address = add_sf;
+var str_phone = phone_sf;
+var str_email = 'name@estorm.com';
+var str_xten = '';
+var str_mobi = '';
+
+var output_standard;
+var output_compact;
+
+function reset_sigs ()
+{
+  output_standard = sig_standard;
+  output_compact= sig_compact;
+}
+
+function update_preview ()
+{
+  $('#result-standard').html (output_standard);
+  $('#result-compact').html (output_compact);
+}
+
+function update_code ()
+{
+  $('#code-standard textarea').html (output_standard);
+  $('#code-compact textarea').html (output_compact);
+}
+
+function read_loc ()
+{
+  if ($('#storm-loc-sf:radio:checked').val() != undefined)
+  {
+    str_address = add_sf;
+    str_phone = phone_sf;
+    // $('#storm-xten').removeAttr ('disabled');
+    $('#row-xten').css ({'display':'block', });
+  }
+
+  if ($('#storm-loc-kl:radio:checked').val() != undefined)
+  {
+    str_address = add_kl;
+    str_phone = phone_kl;
+    str_xten = '';
+    $('#storm-xten').val('');
+    output_standard = output_standard.replace ('{{ storm_xten }}', $('#storm-xten').val());
+    output_compact = output_compact.replace ('{{ storm_xten }}', $('#storm-xten').val());
+    $('#row-xten').css ({'display':'none', });
+    // $('#storm-xten').attr ('disabled', 'true');
+  }
+
+  output_standard = output_standard.replace ('{{ storm_address }}', str_address);
+  output_standard = output_standard.replace ('{{ storm_phone }}', str_phone);
+  output_compact = output_compact.replace ('{{ storm_phone }}', str_phone);
+}
+
+function read_name ()
+{
+  output_standard = output_standard.replace ('{{ storm_name }}', ($('#storm-name').val() != '') ? $('#storm-name').val() : str_name );
+  output_compact = output_compact.replace ('{{ storm_name }}', ($('#storm-name').val() != '') ? $('#storm-name').val() : str_name );
+}
+
+function read_title ()
+{
+  output_standard = output_standard.replace ('{{ storm_title }}', ($('#storm-title').val() != '') ? $('#storm-title').val() : str_title );
+  output_compact = output_compact.replace ('{{ storm_title }}', ($('#storm-title').val() != '') ? $('#storm-title').val() : str_title );
+}
+
+function read_email ()
+{
+  output_standard = output_standard.replace ('{{ storm_email }}', ($('#storm-email').val() != '') ? $('#storm-email').val() : str_email );
+}
+
+function read_xten ()
+{
+  output_standard = output_standard.replace ('{{ storm_xten }}', ($('#storm-xten').val() != '') ? 'x ' + $('#storm-xten').val() : str_xten );
+  output_compact = output_compact.replace ('{{ storm_xten }}', ($('#storm-xten').val() != '') ? 'x ' + $('#storm-xten').val() : str_xten );
+}
+
+function read_mobi ()
+{
+  output_standard = output_standard.replace ('{{ storm_mobi }}', ($('#storm-mobi').val() != '') ? '<br />' + $('#storm-mobi').val() : str_mobi );
+  output_compact = output_compact.replace ('{{ storm_mobi }}', ($('#storm-mobi').val() != '') ? '<br />' + $('#storm-mobi').val() : str_mobi );
+}
+
+function change_action ()
+{
+  reset_sigs ();
+
+  read_loc ();
+  read_name ();
+  read_title ();
+  read_email ();
+  read_xten ();
+  read_mobi ();
+
+  update_preview ();
+  update_code ();
+}
+
+</script>
+<style>
+body
+{
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+div.field-row
+{
+  margin: 1px 0;
+  padding: 6px 8px;
+  background-color: #d0d7df;
+}
+
+h1, h2, h3, h4, h5
+{
+  color: #579;
+  margin: 0 0 10px 0;
+  border-bottom: dotted 1px #bcd;
+}
+
+input[type=text],
+input[type=password],
+input[type=email]
+{
+  padding: 2px 4px;
+  width: 95%;
+  border: 0;
+}
+
+form#storm-particulars
+{
+  margin: 10px 0;
+}
+
+.section-container
+{
+  font-size: 0; /* eliminate spaces between <div>s */
+}
+
+.section
+{
+  font-size: 15px;
+  display: inline-block;
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+.section--form,
+.section--preview
+{
+  width: 25%;
+}
+
+.section--code
+{
+  width: 50%;
+}
+
+.section .content
+{
+  padding: 10px;
+  border: solid 1px #cce;
+}
+
+@media (max-width:1279px)
+{
+  .section--form .content,
+  .section--preview .content,
+  .section--code .content
+  {
+    margin: 10px;
+  }  
+}
+
+@media (min-width:1280px)
+{
+  .section--form .content
+  {
+    margin: 10px 5px 10px 10px;
+  }
+
+  .section--preview .content
+  {
+    margin: 10px 5px;
+  }
+
+  .section--code .content
+  {
+    margin: 10px 10px 10px 5px;
+  }
+}
+.result-preview
+{
+  margin: 0 0 30px 0;
+  padding: 10px 15px;
+}
+
+.code-output
+{
+  margin: 0 0 15px 0;
+}
+
+.code-output textarea
+{
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  border: solid 1px #b5bac7;
+  font-family: monospace;
+  color: #478;
+}
+
+.footnote
+{
+  font-size: 13px;
+  color: #999;
+}
+
+
+@media (max-width:1279px)
+{
+  .footnote
+  {
+    padding: 10px 15px;
+  }
+}
+
+@media (min-width:1280px)
+{
+  .footnote
+  {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+  }
+}
+</style>
+<link rel="shortcut icon" href="http://www.estorm.com/sites/default/files/favicon.png" type="image/png" />
+</head>
+<body>
+  <div class="section-container">
+    <div class="section section--form">
+      <div class="content">
+        <h3>1: Your particulars</h3>
+        <form id="storm-particulars" name="storm-particulars">
+          <div class="field-row">
+            <input class="change-listener" type="radio" name="storm-loc" id="storm-loc-sf" value="sf" checked></input>
+            <label for="storm-loc-sf">San Francisco</label>
+            &nbsp;&nbsp;&nbsp;
+            <input class="change-listener" type="radio" name="storm-loc" id="storm-loc-kl" value="kl"></input>
+            <label for="storm-loc-kl">Kuala Lumpur</label>
+          </div>
+          <div class="field-row">
+            <input class="input-listener" type="text" name="storm-name" id="storm-name" placeholder="Name"></input>
+          </div>
+          <div class="field-row">
+            <input class="input-listener" type="text" name="storm-title" id="storm-title" placeholder="Title"></input>
+          </div>
+          <div class="field-row">
+            <input class="input-listener" type="email" name="storm-email" id="storm-email" placeholder="E-mail address"></input>
+          </div>
+          <div class="field-row">
+            <input class="input-listener" type="text" name="storm-mobi" id="storm-mobi" placeholder="Mobile no. (optional)"></input>
+          </div>
+          <div class="field-row" id="row-xten">
+            <input class="input-listener" type="text" name="storm-xten" id="storm-xten" placeholder="Phone extension"></input>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="section section--preview">
+      <div class="content">
+        <h3>2: Your signature</h3>
+        <h4>Standard</h4>
+        <div id="result-standard" class="result-preview standard"></div>
+        <h4>Compact</h4>
+        <div id="result-compact" class="result-preview compact"></div>
+      </div>
+    </div>
+
+    <div class="section section--code">
+      <div class="content">
+        <h3>3: Your code</h3>
+        <h4>Standard</h4>
+        <div id="code-standard" class="code-output standard">
+          <textarea rows="24"></textarea>
+        </div>
+        <h4>Compact</h4>
+        <div id="code-compact" class="code-output compact">
+          <textarea rows="10"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">Note: Might not work as expected in Internet Explorer 9 and older. Please use Firefox or Chrome, Jonathan. &mdash; <em>Daniel</em></div>
+</body>
+<script>
+
+$('.input-listener').on ('input', function () 
+{ 
+  change_action (); 
+});
+
+$('.change-listener').change ('input', function () 
+{ 
+  change_action (); 
+});
+
+$(window).load (function () 
+{
+  change_action (); 
+});
+
+</script>
+</html>
